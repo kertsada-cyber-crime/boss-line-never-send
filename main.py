@@ -2,6 +2,7 @@
 
 Writes a single line (1-200 chars, no trailing newline) to
 $MAKEFUN_OUTPUT_DIR/entry.txt using only the Python standard library.
+The line must pass the 1-200 character gate before it is written.
 """
 
 import os
@@ -14,6 +15,7 @@ LINE = (
 
 def main() -> None:
     # Gate: exactly one line, 1-200 characters, no trailing newline.
+    # Both asserts must hold, otherwise nothing is written at all.
     assert 1 <= len(LINE) <= 200, "line must be 1-200 characters"
     assert "\n" not in LINE, "line must not contain a newline"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
